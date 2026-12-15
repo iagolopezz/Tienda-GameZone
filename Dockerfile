@@ -13,4 +13,7 @@ RUN composer require mongodb/mongodb --no-interaction
 RUN printf '<Files ".env">\n  Require all denied\n</Files>\n' > /etc/apache2/conf-enabled/deny-env.conf
 
 COPY . /var/www/html/
-RUN chown -R www-data:www-data /var/www/html/uploads /var/www/html/img
+RUN mkdir -p /var/www/html/uploads \
+    && chown -R www-data:www-data /var/www/html/uploads /var/www/html/img
+
+EXPOSE 80
